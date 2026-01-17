@@ -1,0 +1,27 @@
+To improve the performance of the model , we need to do some advance feature enginerring.
+There are three types of features-:a)Token Features b)Length Based features c)Fuzzy Features
+ex-:sachin is a great batsman
+tokens-:sachin,is,a,great,batsman
+stopwords-:is,a
+words-:sachin,great,batsman
+a)Token Features-:
+i)cwc_min:ratio of number of common words to the length of smaller question.That is if we have two questions q1 and q2 then we'll count the total number of common words in both the sentences and divide them by the length of the smaller question of the two.
+ii)cwc_max:ratio of number of common words to the length of longer question.That is if we have two questions q1 and q2 then we'll count the total number of common words in both the sentences and divide them by the length of the longer question of the two.
+iii)csc_min:ratio of number of common stopwords to the min(stopwords in q1,stopwords in q2)
+iv)csc_max:ratio of number of common stopwords to the max(stopwords in q1,stopwords in q2)
+v)ctc_min:ratio of number of common tokens to the min(tokens in q1,tokens in q2)
+vi)ctc_max:ratio of number of common tokens to the max(tokens in q1,tokens in q2)
+vii)last_word_eq:tells whether last word of the two sentences is equal or not
+viii)first_word_eq:tells whether first word of the two sentences is equal or not
+
+b)Length Based features:
+i)mean_len:mean of the length of the two questions , that is we will calculate the total number of tokens in question1 and total number of tokens in question2 and divide them by 2.
+ii)abs_len_diff:we will take number of tokens of both the questions and substract them and then take mod of the difference and you'll get your answer.
+iii)longest_substr_ratio:it is the ratio of the  length of the longest substring of the two questions and divide it by the length of the smaller string.
+
+c)Fuzzy features:
+i)fuzz_ratio
+ii)fuzz_partial_ratio
+c)token_sort_ratio
+d)token_set_ratio
+to understand these features you can go to , https://chairnerd.seatgeek.com/fuzzywuzzy-fuzzy-string-matching-in-python/ , to understand these  features.
